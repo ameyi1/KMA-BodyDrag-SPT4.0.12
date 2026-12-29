@@ -1,4 +1,4 @@
-﻿//====================[ Imports ]====================
+//====================[ Imports ]====================
 using System;
 using System.Collections.Generic;
 using EFT;
@@ -86,8 +86,7 @@ namespace KMABodyDrag.Corpses
                 // Out of the game's physics step until ActivateBodies supports it once: whatever supported it before (EFT's corpse
                 // cycle, Rupture handing it back) lets go here. The step keeps a list entry per support, and Unsupport takes one off,
                 // or does nothing when there is none.
-                for (int i = 0; i < MaxSupports; i++) ;
-                var part = spawner.GetComponent<BodyPartCollider>()?.BodyPartColliderType ?? EBodyPartColliderType.None;
+                                var part = spawner.GetComponent<BodyPartCollider>()?.BodyPartColliderType ?? EBodyPartColliderType.None;
 
                 // Still while the joints are zeroed (ZeroJoints steps the physics): Create gives the prefab's own setting, and a body
                 // EFT left behind may be either. Collision mode first: a kinematic body must not be on continuous.

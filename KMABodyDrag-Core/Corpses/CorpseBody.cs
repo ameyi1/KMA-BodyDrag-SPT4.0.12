@@ -491,8 +491,7 @@ namespace KMABodyDrag.Corpses
             Active.Remove(entry.Id);
             DestroyHand(session);
             DestroyMotors(session);
-            foreach (var body in session.Bodies)
-                if (body != null) ;
+            // 4.0.12: no PhysicsExtensions.UpdateController.UnsupportRigidbody
 
             if (entry.Alive)
             {
@@ -545,8 +544,7 @@ namespace KMABodyDrag.Corpses
             DestroyMotors(session);
             DestroySpacers(session);
             session.Weapon?.Drop();
-            foreach (var body in session.Bodies)
-                if (body != null) ;
+            // 4.0.12: no PhysicsExtensions.UpdateController.UnsupportRigidbody
             EuphoriaInterop.Release(session.Entry.Corpse);
         }
 
