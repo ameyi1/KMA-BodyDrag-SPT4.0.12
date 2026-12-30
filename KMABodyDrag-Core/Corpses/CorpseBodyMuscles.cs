@@ -86,6 +86,7 @@ namespace KMABodyDrag.Corpses
         {
             foreach (var (joint, body) in session.Joints)
             {
+                if (joint == null) continue;
                 var parent = joint.connectedBody;
                 if (parent == null || session.Motors.ContainsKey(body)) continue;
                 bool hip = session.PartOf.TryGetValue(body, out var part) && IsThigh(part);
@@ -142,6 +143,7 @@ namespace KMABodyDrag.Corpses
             var joints = new Dictionary<Rigidbody, CharacterJoint>();
             foreach (var (joint, body) in session.Joints)
             {
+                if (joint == null) continue;
                 if (joint.connectedBody == null) continue;
                 parentOf[body] = joint.connectedBody;
                 joints[body] = joint;

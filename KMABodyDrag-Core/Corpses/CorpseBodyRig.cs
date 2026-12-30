@@ -227,6 +227,7 @@ namespace KMABodyDrag.Corpses
             }
             foreach (var (joint, body) in session.Joints)
             {
+                if (joint == null) continue;
                 var parent = joint.connectedBody;
                 if (parent == null || body == null) continue;
                 Link(body, parent);
@@ -315,6 +316,7 @@ namespace KMABodyDrag.Corpses
 
                 foreach (var (joint, body) in session.Joints)
                 {
+                    if (joint == null) continue;
                     var parent = joint.connectedBody;
                     if (parent == null) continue;
                     if (session.PartOf.TryGetValue(body, out var part)) ConfigureAnatomicalJoint(joint, part);
@@ -373,6 +375,7 @@ namespace KMABodyDrag.Corpses
             bool moved = false;
             foreach (var (joint, body) in session.Joints)
             {
+                if (joint == null) continue;
                 var parent = joint.connectedBody;
                 if (parent == null) continue;
                 Vector3 gap = parent.transform.TransformPoint(joint.connectedAnchor) - body.transform.TransformPoint(joint.anchor);

@@ -34,6 +34,7 @@ namespace KMABodyDrag.Corpses
 
             foreach (var (joint, limb) in session.Joints)
             {
+                if (joint == null) continue;
                 var parent = joint.connectedBody;
                 if (parent == null || limb == null) continue;
 
